@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f6f9">
+  <meta name="description" content="온도와 반응 시간을 바꾸고, 실제 실험값과 비교하세요. 아이오딘 반응의 색으로 녹말 분해를 관찰하는 교육용 아밀레이스 실험실.">
+  <meta property="og:title" content="AMYLASE LAB · 아밀레이스 실험실">
+  <meta property="og:description" content="온도에 따른 효소 반응을 관찰하고, 실험 결과를 그래프로 비교하세요.">
+  <title>AMYLASE LAB · 아밀레이스 실험실</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232451ea'/%3E%3Cpath d='M6 24L13 8h6l7 16h-5l-2-5h-6l-2 5z' fill='white'/%3E%3Cpath d='M15 15h2l-1-3z' fill='%232451ea'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7z"/></symbol>
+    <symbol id="i-temp" viewBox="0 0 24 24"><path d="M14 14.8V5a3 3 0 0 0-6 0v9.8a5 5 0 1 0 6 0ZM11 7v10m-1 1h2"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3c-3 5-7 8-7 12a7 7 0 0 0 14 0c0-4-4-7-7-12Z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.1"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="m10 13 4-4m-5 7-2 2a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0m0 10a4 4 0 0 0 6 0l5-5a4 4 0 0 0-6-6l-2 2" transform="translate(1 0) scale(.9)"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 16v5h14v-5"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </defs></svg>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./" aria-label="아밀레이스 실험실 홈"><span class="brand-mark">A<span>·</span></span><span>AMYLASE<span class="brand-light"> / LAB</span></span></a>
+      <nav aria-label="페이지 메뉴"><a class="nav-active" href="#experiment">실험실</a><a href="#model-details" id="model-link">모델과 원리</a></nav>
+      <button class="button button-quiet share-button" id="share-btn"><svg class="icon"><use href="#i-link"/></svg><span>링크 복사</span></button>
+    </div>
+  </header>
+  <main class="workspace" id="experiment">
+    <div class="page-intro">
+      <div><p class="eyebrow">EXPERIMENT 01 <span> / </span> ENZYME KINETICS</p><h1>아밀레이스 반응 실험</h1><p class="intro-copy">온도와 반응 시간을 바꾸고, 예측을 실제 실험값과 비교하세요.</p></div>
+      <a class="model-badge" href="#model-details" id="model-badge"><svg class="icon"><use href="#i-info"/></svg>교육용 가상 모델</a>
+    </div>
+    <section class="protocol-strip" aria-label="고정된 실험 조건">
+      <div class="protocol-heading"><span class="protocol-icon"><svg class="icon"><use href="#i-grid"/></svg></span><div><b>통제 조건</b><span>반응 시간만 조절 가능, 기본 5분</span></div></div>
+      <div class="protocol-item"><span>반응 시간</span><strong><span id="protocol-time">5</span> <small>min</small></strong></div>
+      <div class="protocol-item"><span>pH</span><strong>7.0</strong></div>
+      <div class="protocol-item"><span>효소 상대농도</span><strong>1.0</strong></div>
+      <div class="protocol-item"><span>녹말 상대농도</span><strong>1.0</strong></div>
+      <div class="protocol-item"><span>색 판독 온도</span><strong>25 <small>℃</small></strong></div>
+    </section>
+    <div class="experiment-grid">
+      <section class="panel control-panel" aria-labelledby="control-title">
+        <div class="panel-heading"><span class="section-number">01</span><h2 id="control-title">실험 설정</h2><svg class="icon muted"><use href="#i-temp"/></svg></div>
+        <label class="field-label" for="temperature-input">반응 온도 <span>조작변인</span></label>
+        <div class="temperature-display"><button id="decrease-temp" class="step-button" aria-label="온도 1도 낮추기">−</button><div class="temperature-number"><input id="temperature-input" type="number" min="5" max="80" step="1" value="30" inputmode="numeric" aria-describedby="temp-help"><span>℃</span></div><button id="increase-temp" class="step-button" aria-label="온도 1도 높이기">+</button></div>
+        <input type="range" class="temperature-slider" id="temperature-range" min="5" max="80" step="1" value="30" aria-label="반응 온도 조절">
+        <div class="range-labels"><span>5℃</span><span>80℃</span></div>
+        <div class="temperature-presets" aria-label="온도 빠른 선택"><button data-temp="8">8℃</button><button data-temp="20">20℃</button><button data-temp="35">35℃</button><button data-temp="58">58℃</button><button data-temp="70">70℃</button></div>
+        <p class="input-error" id="temp-help" aria-live="polite"></p>
+        <label class="field-label" for="time-range">반응 시간 <b class="time-value"><span id="time-value">5</span>분</b></label>
+        <input type="range" class="temperature-slider time-slider" id="time-range" min="1" max="10" step="1" value="5">
+        <div class="range-labels time-labels"><span>1분</span><span>10분</span></div>
+        <label class="curve-toggle low-toggle"><input type="checkbox" id="low-temp" checked><span class="toggle-track"></span><span><b>저온 보정</b><small>20℃ 미만에서 반응을 더 느리게 계산</small></span></label>
+        <button class="button button-primary run-button" id="run-btn"><svg class="icon"><use href="#i-play"/></svg><span>실험 실행</span><svg class="icon run-arrow"><use href="#i-arrow"/></svg></button>
+        <button class="button button-secondary batch-button" id="batch-btn"><svg class="icon"><use href="#i-grid"/></svg><span>8 · 35 · 58℃ 일괄 비교</span></button>
+        <p class="control-note"><svg class="icon"><use href="#i-clock"/></svg><span id="playback-note">가상 5분의 반응을 약 2초로 재생해요.</span></p>
+        <div class="process-track" aria-label="실험 진행 단계"><div data-stage="reaction"><i>1</i><span>효소 반응</span></div><span class="track-line"></span><div data-stage="iodine"><i>2</i><span>아이오딘</span></div><span class="track-line"></span><div data-stage="complete"><i>3</i><span>결과 기록</span></div></div>
+      </section>
+      <section class="panel observation-panel" aria-labelledby="observation-title">
+        <div class="panel-heading"><span class="section-number">02</span><h2 id="observation-title">아이오딘 반응</h2><span class="quiet-label">색 판독</span></div>
+        <div class="observation-body" id="observation-body" data-phase="idle">
+          <div class="sample-meta"><span id="sample-id">SAMPLE —</span><span id="sample-temperature">25℃에서 판독</span></div>
+          <div class="sample-window"><div class="sample-crosshair horizontal"></div><div class="sample-crosshair vertical"></div><div class="assay-ring"><div class="assay-swatch" id="assay-swatch"><svg class="sample-drop"><use href="#i-drop"/></svg></div></div></div>
+          <div class="observation-result"><div><span class="reading-label">녹말 분해 점수</span><div class="reading-value"><strong id="reading-score">—</strong><span>/ 5</span></div></div><div class="reading-copy"><b id="reading-color">관찰 대기</b><span id="reading-description">새 시료로 실험을 시작하세요.</span></div></div>
+          <div class="observation-status" id="observation-status"><span class="status-light"></span><span id="status-text" role="status" aria-live="polite">반응 준비 완료</span><span class="virtual-time" id="virtual-time">00:00</span></div>
+        </div>
+        <div class="color-reference"><div class="reference-heading"><b>색상 기준표</b><span>점수가 높을수록 분해가 많이 진행됨</span></div><div class="color-scale" id="color-scale"></div><div class="scale-endpoints"><span>녹말 많이 남음</span><span>청람색 거의 없음</span></div></div>
+      </section>
+      <section class="panel chart-panel" aria-labelledby="chart-title">
+        <div class="panel-heading"><span class="section-number">03</span><h2 id="chart-title">온도별 결과 비교</h2><span class="run-badge" id="chart-count">0회</span></div>
+        <div class="chart-controls"><div class="chart-legend"><span class="legend-point"></span>실행 결과</div><label class="curve-toggle"><input type="checkbox" id="model-curve"><span class="toggle-track"></span>전체 모델 점수 보기</label></div>
+        <div class="chart-wrapper"><svg id="result-chart" viewBox="0 0 700 280" role="img" aria-label="온도별 녹말 분해 점수 그래프"></svg><div class="chart-empty" id="chart-empty"><span>온도에 따른 변화를 비교해보세요.</span><small>실험을 실행하면 결과가 여기에 쌓여요.</small></div></div>
+        <div class="chart-summary"><div><span>비교한 온도</span><b id="unique-temperatures">—</b></div><div><span>가장 높은 기록</span><b id="best-score">—</b></div><div><span>최고 점수의 온도</span><b id="best-temperature">—</b></div></div>
+        <p class="chart-footnote">진한 점은 지금 설정(반응 시간·저온 보정)과 같은 기록, 빈 점은 다른 설정의 기록입니다. 선은 비교를 위한 보조선입니다.</p>
+      </section>
+    </div>
+    <section class="panel compare-panel" aria-labelledby="compare-title">
+      <div class="panel-heading"><span class="section-number">04</span><h2 id="compare-title">실제 실험과 비교</h2><span class="run-badge" id="compare-badge"></span></div>
+      <div class="compare-body">
+        <div class="compare-table">
+          <p class="compare-lead">실험 점수를 넣으면 보정 전후의 예측과 비교해요.</p>
+          <table><thead><tr><th scope="col">온도</th><th scope="col">실제 실험</th><th scope="col">보정 전</th><th scope="col">보정 후</th></tr></thead><tbody id="compare-rows"></tbody></table>
+          <p class="compare-summary" id="compare-summary" role="status" aria-live="polite"></p>
+          <p class="compare-caution"><b>해석할 때 주의</b> 저온 보정의 세기는 8℃ 실험값 하나에 맞춰 정한 가정입니다. 8℃가 맞는 것만으로 다른 저온에서도 맞는다고 할 수 없어 추가 실험이 필요합니다.</p>
+        </div>
+        <div class="time-chart">
+          <p class="compare-lead">반응 시간에 따른 녹말 분해</p>
+          <svg id="time-chart" role="img" aria-label="8℃, 35℃, 58℃에서 반응 시간에 따른 녹말 분해 점수 구간"></svg>
+          <p class="chart-footnote">세로 눈금은 점수 구간의 경계입니다. 점선은 저온 보정 전의 8℃, 세로선은 지금 설정한 반응 시간입니다.</p>
+        </div>
+      </div>
+    </section>
+    <section class="panel records-panel" aria-labelledby="records-title">
+      <div class="records-heading"><div><div class="records-title-row"><h2 id="records-title">실험 기록</h2><span id="record-count" class="record-count">0</span></div><p>같은 조건에서의 결과를 비교하고 기록하세요.</p></div><div class="record-actions"><button class="button button-quiet" id="copy-btn" disabled><svg class="icon"><use href="#i-copy"/></svg>결과 복사</button><button class="button button-quiet" id="csv-btn" disabled><svg class="icon"><use href="#i-download"/></svg>CSV 저장</button><span class="action-divider"></span><button class="button button-quiet reset-button" id="reset-btn" disabled><svg class="icon"><use href="#i-trash"/></svg>초기화</button></div></div>
+      <div class="table-scroll"><table><thead><tr><th scope="col">실험</th><th scope="col">반응 온도</th><th scope="col">반응 시간</th><th scope="col">저온 보정</th><th scope="col">관찰 색상</th><th scope="col">녹말 분해 점수</th><th scope="col"><span class="sr-only">기록 삭제</span></th></tr></thead><tbody id="records-body"></tbody></table></div>
+      <div class="records-empty" id="records-empty"><span class="empty-icon"><svg class="icon"><use href="#i-grid"/></svg></span><div><b>첫 번째 실험을 기다리고 있어요.</b><p>온도를 선택한 뒤 ‘실험 실행’을 눌러보세요.</p></div><button class="empty-start" id="empty-start" aria-label="실험 설정으로 이동"><svg class="icon"><use href="#i-arrow"/></svg></button></div>
+      <div class="records-footer"><span>모든 결과는 교육용 모델의 예측값입니다.</span><span>기록은 현재 페이지에서만 유지돼요.</span></div>
+    </section>
+    <details class="model-details panel" id="model-details">
+      <summary><div><svg class="icon"><use href="#i-info"/></svg><b>이 시뮬레이터의 모델과 해석</b><span>계산 원리 · 고정 조건 · 참고 자료</span></div><svg class="icon details-chevron"><use href="#i-chevron"/></svg></summary>
+      <div class="model-content">
+        <div class="model-explanation"><p class="eyebrow">HOW IT WORKS</p><h3>반응 속도와 열적 불활성화의 균형</h3><p>온도가 올라가면 반응이 빨라질 수 있지만, 충분히 높은 온도에서는 효소가 불활성화됩니다. 이 모델은 두 효과를 결합해 <b>설정한 반응 시간 동안 누적된 녹말 분해</b>를 계산합니다. 종료 시점의 효소 활성과 분해 점수는 서로 다른 값입니다.</p><div class="model-callout"><b>실제 시약의 최적 온도를 뜻하지 않아요.</b><p>시약의 제품명과 유래가 확인되지 않아 원본의 가상 매개변수를 유지했습니다. pH 7.0도 교육용 가정이며, 기본 반응 시간 5분은 수업 실험을 기준으로 했습니다. 예측 경향만으로 실제 가설이 입증되지는 않습니다.</p></div><div class="model-callout"><b>개선한 점: 저온 보정</b><p>처음 모델은 8℃를 1점으로 예측했지만 실제 실험은 0점이었습니다. 그래서 20℃ 미만에서 반응 속도를 더 낮추는 규칙을 추가했습니다. 기준 온도 20℃와 보정 세기는 실측값이 아니라, 8℃ 결과에 맞춘 가정입니다.</p></div><p>녹말·효소의 초기 상대농도는 각각 1.0입니다. 시료량, 아이오딘 용액의 농도와 첨가량, 혼합 방법은 동일하다고 가정합니다. 가열·냉각 시간은 생략하고, 반응 종료 상태를 고정한 뒤 25℃에서 색을 판독합니다.</p><p>0~5점은 단계별 비교 지표입니다. 3점이 실제 녹말의 60% 분해를 뜻하지 않으며, 5점도 완전 분해를 보장하지 않습니다. 중간 색상은 판독을 돕는 교육용 예시입니다.</p><div class="sources"><a href="https://openstax.org/books/biology-2e/pages/6-5-enzymes" target="_blank" rel="noopener noreferrer">OpenStax · 효소와 온도 ↗</a><a href="https://www.sciencebuddies.org/stem-activities/starch-food-test" target="_blank" rel="noopener noreferrer">Science Buddies · 아이오딘 반응 ↗</a></div></div>
+        <div class="model-calculation"><p class="eyebrow">MODEL SPECIFICATION</p><div class="formula"><span>반응 속도 상수</span><code>kᵣ = f · Aᵣ · exp(−58,000 / RT)</code><span>저온 보정 (20℃ 미만, 켰을 때만 · 그 외 f = 1)</span><code>f = exp[−(50,000 / R)(1/T − 1/293.15)]</code><span>불활성화 속도 상수</span><code>k𝒹 = A𝒹 · exp(−160,000 / RT)</code><span>모델 내부 분해 지표</span><code>D = 1 − exp[−(kᵣ/k𝒹)(1 − exp(−t·k𝒹))]</code></div><p class="parameter-note">T는 절대온도(K), t는 반응 시간(분), R = 8.314 J/(mol·K). Aᵣ = 3.5 × 10⁹ min⁻¹, A𝒹 = 1.0 × 10²⁶ min⁻¹. 저온 보정 외에는 원본과 같은 상수를 사용합니다. 위 참고 자료는 정성적 원리의 근거이며 이 상수의 실측 근거가 아닙니다.</p><div class="diagnostic-heading"><b>선택 온도의 계산값</b><span id="diagnostic-temperature">30℃</span></div><div class="diagnostics" id="diagnostics"></div><div class="thresholds"><b>D → 점수 변환</b><p>0: D &lt; 0.12 · 1: 0.12 ≤ D &lt; 0.30 · 2: 0.30 ≤ D &lt; 0.50 · 3: 0.50 ≤ D &lt; 0.70 · 4: 0.70 ≤ D &lt; 0.88 · 5: D ≥ 0.88</p></div></div>
+      </div>
+    </details>
+    <footer class="page-footer"><span>AMYLASE / LAB</span><p>예측을 실험으로 검증하고 고친 시뮬레이터.</p><span>EDUCATIONAL SIMULATION</span></footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"><svg class="icon"><use href="#i-check"/></svg><span id="toast-text"></span></div>
+  <dialog id="reset-dialog" aria-labelledby="reset-title"><form method="dialog"><div class="dialog-icon"><svg class="icon"><use href="#i-trash"/></svg></div><h2 id="reset-title">실험 기록을 초기화할까요?</h2><p>현재 기록이 모두 삭제됩니다.<br>필요한 결과는 먼저 CSV로 저장해주세요.</p><div class="dialog-actions"><button class="button button-secondary" value="cancel">취소</button><button class="button button-danger" value="confirm">기록 초기화</button></div></form></dialog>
+  <dialog id="copy-dialog" aria-labelledby="copy-title"><form method="dialog"><h2 id="copy-title">내용 복사</h2><p>자동 복사가 제한된 환경입니다. 아래 내용을 선택해 복사해주세요.</p><textarea id="copy-fallback" readonly aria-label="복사할 내용"></textarea><button class="button button-primary" value="close">닫기</button></form></dialog>
+</body>
+</html>
