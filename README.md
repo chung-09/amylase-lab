@@ -20,4 +20,4 @@
 
 ## 실행
 
-`python3 -m http.server`로 연 뒤 브라우저에서 접속합니다.
+`index.html`을 브라우저로 엽니다.

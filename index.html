@@ -9,8 +9,436 @@
   <meta property="og:description" content="온도에 따른 효소 반응을 관찰하고, 실험 결과를 그래프로 비교하세요.">
   <title>AMYLASE LAB · 아밀레이스 실험실</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232451ea'/%3E%3Cpath d='M6 24L13 8h6l7 16h-5l-2-5h-6l-2 5z' fill='white'/%3E%3Cpath d='M15 15h2l-1-3z' fill='%232451ea'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./styles.css">
-  <script type="module" src="./app.mjs"></script>
+  <style>
+
+:root{--page:#f4f6f9;--surface:#fff;--ink:#17233a;--secondary:#5e6c81;--muted:#66748a;--line:#e4e9f0;--blue:#2854e8;--blue-hover:#1d43c7;--blue-soft:#eef2ff;--radius:15px;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-family:"Inter","Pretendard","Noto Sans KR",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:100%;color:var(--ink);background:var(--page);font-synthesis:none}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;line-height:1.6;-webkit-font-smoothing:antialiased}button,input,textarea{font:inherit}button,a,input,summary{touch-action:manipulation}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.4}a{color:inherit;text-decoration:none}button{color:inherit}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,svg [tabindex]:focus-visible{outline:3px solid #80a0ff;outline-offset:4px}button:disabled:hover{transform:none}h1,h2,h3,p{margin:0}h2{font-size:1rem;line-height:1.4;font-weight:700}b,strong{font-weight:650}.icon{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}.icon-defs{position:absolute;width:0;height:0;overflow:hidden}.muted{color:var(--muted)}.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.site-header{height:76px;background:#fff;border-bottom:1px solid var(--line)}.header-inner{max-width:1480px;margin:auto;height:100%;padding:0 42px;display:flex;align-items:center;gap:48px}.brand{display:flex;align-items:center;gap:12px;font-size:0.9375rem;letter-spacing:1px;font-weight:800;white-space:nowrap}.brand-mark{height:33px;width:33px;border-radius:9px;background:var(--blue);color:white;display:grid;place-content:center;font-size:1.562rem;line-height:1;position:relative;letter-spacing:-3px;padding-right:3px}.brand-mark span{position:absolute;right:4px;bottom:4px;font-size:1.25rem;letter-spacing:0}.brand-light{font-weight:400;color:#748095;letter-spacing:.7px}.site-header nav{height:100%;display:flex;gap:28px;align-items:center;font-size:0.875rem;font-weight:550;color:#78849a}.site-header nav a{height:100%;display:flex;align-items:center;border-bottom:2px solid transparent;padding:2px 1px 0}.site-header nav .nav-active{color:var(--blue);border-color:var(--blue)}.share-button{margin-left:auto}.button{min-height:40px;border:1px solid transparent;border-radius:8px;font-size:0.875rem;font-weight:550;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:8px 13px;transition:background .15s,border-color .15s,box-shadow .15s;white-space:nowrap;background:transparent;line-height:1.5}.button-quiet{color:var(--secondary)}.button-quiet:hover:not(:disabled){background:#f0f3f8;color:var(--ink)}.button-primary{background:var(--blue);color:white;box-shadow:0 3px 7px #2854e817}.button-primary:hover:not(:disabled){background:var(--blue-hover)}.button-secondary{background:#fff;border-color:var(--line);color:var(--secondary)}.button-secondary:hover:not(:disabled){background:#f7f9fc;border-color:#cbd4e1}.button-danger{background:#c43e42;color:white}.button-danger:hover{background:#ae3035}
+.workspace{max-width:1480px;margin:auto;padding:35px 42px 0}.page-intro{display:flex;justify-content:space-between;align-items:center;margin-bottom:27px;gap:20px}.eyebrow{font-family:var(--mono);font-size:0.75rem;letter-spacing:1.8px;color:var(--blue);font-weight:550;margin-bottom:7px}.eyebrow span{color:#b9c1d0;margin:0 6px}h1{font-size:1.75rem;font-weight:750;letter-spacing:-1.1px;line-height:1.5}.intro-copy{color:var(--secondary);font-size:0.875rem;margin-top:5px}.model-badge{font-size:0.75rem;color:#627088;background:#eaf0f6;border:1px solid #dbe3ee;border-radius:6px;display:flex;align-items:center;gap:6px;padding:7px 11px;white-space:nowrap}.model-badge .icon{width:15px;height:15px}.protocol-strip{background:#fff;border:1px solid var(--line);border-radius:var(--radius);display:grid;grid-template-columns:1.65fr repeat(5,1fr);align-items:center;min-height:88px;margin-bottom:22px}.protocol-heading{display:flex;align-items:center;gap:11px;padding:16px 20px}.protocol-icon{color:var(--blue);background:var(--blue-soft);height:37px;width:37px;border-radius:9px;display:grid;place-content:center}.protocol-heading b{font-size:0.875rem;display:block}.protocol-heading div>span{display:block;font-size:0.75rem;color:var(--muted);margin-top:2px;white-space:nowrap}.protocol-item{border-left:1px solid var(--line);padding:2px 16px}.protocol-item>span{font-size:0.75rem;color:var(--secondary);display:block;white-space:nowrap}.protocol-item strong{font-family:var(--mono);font-size:1.25rem;line-height:1.8;font-weight:550}.protocol-item small{font-family:inherit;font-size:0.8125rem;font-weight:400;color:var(--muted)}
+.experiment-grid{display:grid;grid-template-columns:minmax(255px,.86fr) minmax(300px,1fr) minmax(350px,1.36fr);gap:18px;align-items:stretch;margin-bottom:22px}.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 3px 5px #152b5010;min-width:0}.panel-heading{display:flex;align-items:center;gap:9px;min-height:64px;padding:18px 21px;border-bottom:1px solid #edf0f5}.panel-heading>.icon:last-child,.panel-heading>.quiet-label,.panel-heading>.run-badge{margin-left:auto}.section-number{font-family:var(--mono);font-size:0.75rem;color:#66748a}.quiet-label{font-size:0.75rem;color:var(--muted)}.control-panel{padding:0 22px 21px}.control-panel .panel-heading{margin:0 -22px 21px}.field-label{font-size:0.875rem;font-weight:550;display:flex;align-items:center;gap:7px}.field-label>span{font-size:0.75rem;font-weight:400;background:var(--blue-soft);color:#5578d7;padding:1px 6px;border-radius:3px}.temperature-display{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:16px 0 19px}.step-button{border:1px solid var(--line);background:#fff;height:33px;width:33px;flex-shrink:0;line-height:1;border-radius:8px;color:#6c7a90;font-size:1.375rem}.step-button:hover:not(:disabled){color:var(--blue);background:var(--blue-soft);border-color:#c2cefc}.temperature-number{display:flex;align-items:baseline;justify-content:center;gap:6px}.temperature-number input{width:98px;padding:0;border:none;background:transparent;text-align:center;font-family:var(--mono);font-size:3.75rem;letter-spacing:-4px;font-weight:450;color:var(--ink);line-height:1.25;appearance:textfield;-moz-appearance:textfield}.temperature-number input::-webkit-inner-spin-button,.temperature-number input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.temperature-number>span{font-size:1.375rem;color:#66748a;font-weight:400}.temperature-slider{display:block;appearance:none;-webkit-appearance:none;width:100%;height:6px;border-radius:20px;background:linear-gradient(90deg,#7ea5e0 0%,#829bb6 45%,#d7aa78 80%,#d58c74 100%);outline-offset:8px;cursor:pointer}.temperature-slider::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:#fff;width:21px;height:21px;border-radius:50%;border:5px solid var(--blue);box-shadow:0 1px 5px #273e7340}.temperature-slider::-moz-range-thumb{background:#fff;width:11px;height:11px;border-radius:50%;border:5px solid var(--blue);box-shadow:0 1px 5px #273e7340}.range-labels{display:flex;justify-content:space-between;font-family:var(--mono);font-size:0.75rem;color:var(--muted);margin-top:10px}.temperature-presets{display:flex;gap:6px;margin-top:15px}.temperature-presets button{border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--secondary);font-size:0.75rem;min-height:34px;flex:1;padding:3px 4px;white-space:nowrap}.temperature-presets button:hover:not(:disabled),.temperature-presets button.selected{border-color:#b8c7fc;background:var(--blue-soft);color:var(--blue)}.input-error{font-size:0.75rem;color:#bd454a;line-height:1.5;min-height:22px;margin-top:4px}.run-button{width:100%;min-height:45px;font-size:0.875rem}.run-arrow{margin-left:auto;opacity:.7}.run-button>span{margin-right:auto}.batch-button{width:100%;min-height:40px;margin-top:9px;font-size:0.75rem}.batch-button .icon{width:15px;height:15px}.control-note{font-size:0.75rem;color:#66748a;text-align:center;margin-top:13px;display:flex;align-items:center;justify-content:center;gap:5px}.control-note .icon{width:13px;height:13px}.process-track{display:flex;align-items:flex-start;justify-content:space-between;margin-top:22px;border-top:1px solid #edf0f5;padding-top:17px}.process-track>div{display:flex;align-items:center;flex-direction:column;gap:6px;color:#66748a;font-size:0.75rem;white-space:nowrap}.process-track i{font:0.75rem var(--mono);display:grid;place-items:center;border:1px solid #dde3ed;border-radius:50%;width:20px;height:20px;font-style:normal;background:white}.process-track .active{color:var(--blue)}.process-track .active i{background:var(--blue);border-color:var(--blue);color:white}.track-line{height:1px;background:#e4e9f1;flex:1;margin:10px 3px 0}
+.observation-panel{overflow:hidden;display:flex;flex-direction:column}.observation-body{margin:16px 17px 0;border-radius:10px;background:#14243d;color:#fff;overflow:hidden}.sample-meta{display:flex;justify-content:space-between;padding:14px 15px 0;gap:8px;font-size:0.75rem;font-family:var(--mono);letter-spacing:.6px;color:#a4b2c9}.sample-meta>span:last-child{font-family:inherit;letter-spacing:0}.sample-window{height:142px;position:relative;display:grid;place-items:center;margin:1px 10px 0}.sample-crosshair{position:absolute;background:#53668035}.sample-crosshair.horizontal{height:1px;width:164px;top:50%}.sample-crosshair.vertical{width:1px;height:132px;left:50%;top:5px}.assay-ring{width:118px;height:118px;border-radius:50%;border:1px solid #8293ac35;display:grid;place-items:center;z-index:1;background:#14243d}.assay-swatch{width:96px;height:96px;display:grid;place-items:center;border:7px solid #dce3ed;background:#e7ebf1;border-radius:50%;box-shadow:0 2px 12px #0003,inset 0 0 0 1px #ffffff15;transition:background-color .6s,border-color .6s;color:#94a3b8}.sample-drop{height:26px;width:26px;fill:none;stroke:currentColor;stroke-width:1.2;opacity:.8}.observation-body[data-phase="reaction"] .assay-ring{animation:reaction-pulse 1.1s infinite}.observation-body[data-phase="iodine"] .sample-drop{animation:drop-in .65s infinite;color:#a67730}.observation-body[data-phase="complete"] .sample-drop{opacity:0}.observation-result{display:flex;align-items:center;justify-content:space-between;padding:5px 16px 13px;gap:14px}.reading-label{font-size:0.75rem;color:#b0bdd1;display:block;white-space:nowrap}.reading-value{display:flex;align-items:baseline;gap:7px;line-height:1.1;margin-top:4px}.reading-value strong{font-size:2.875rem;font-family:var(--mono);font-weight:400;letter-spacing:-2px}.reading-value>span{font-family:var(--mono);font-size:0.9375rem;color:#8396b4}.reading-copy{text-align:right;max-width:128px}.reading-copy b{display:block;font-size:0.875rem;font-weight:550;color:#eaf0fa}.reading-copy>span{display:block;font-size:0.75rem;color:#97a8c2;line-height:1.65;margin-top:4px;word-break:keep-all}.observation-status{height:34px;background:#0d1c32;padding:0 14px;display:flex;align-items:center;gap:6px;font-size:0.75rem;color:#a8b8d1;white-space:nowrap}.status-light{width:5px;height:5px;border-radius:50%;background:#899dbd;flex:none}.observation-body[data-phase="complete"] .status-light{background:#7bbda6}.observation-body[data-phase="reaction"] .status-light,.observation-body[data-phase="iodine"] .status-light{background:#e9c171}.virtual-time{font-family:var(--mono);color:#9eb0cb;margin-left:auto}.color-reference{padding:19px 18px 14px;flex:1;display:flex;flex-direction:column;justify-content:center}.reference-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}.reference-heading b{font-size:0.75rem;white-space:nowrap}.reference-heading>span{font-size:0.75rem;color:var(--muted);text-align:right;line-height:1.5}.color-scale{display:flex;gap:7px;align-items:center;margin:13px 0 6px}.scale-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;position:relative}.scale-swatch{display:block;height:21px;width:100%;border-radius:4px;border:1px solid #00000010}.scale-item>span:last-child{font-family:var(--mono);font-size:0.75rem;color:#66748a}.scale-item.current .scale-swatch{outline:2px solid var(--blue);outline-offset:3px}.scale-item.current>span:last-child{color:var(--blue);font-weight:700}.scale-endpoints{display:flex;justify-content:space-between;font-size:0.75rem;color:#66748a}
+.chart-panel{display:flex;flex-direction:column}.run-badge{padding:2px 8px;border-radius:5px;background:#f0f3f8;color:#66748a;font-size:0.75rem;font-family:var(--mono)}.chart-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:19px 21px 0;font-size:0.75rem;color:var(--secondary)}.chart-legend{display:flex;align-items:center;gap:6px;white-space:nowrap}.legend-point{width:7px;height:7px;border-radius:50%;background:var(--blue)}.curve-toggle{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:0.75rem;white-space:nowrap}.curve-toggle input{position:absolute;opacity:0;width:1px;height:1px}.toggle-track{width:26px;height:15px;background:#dce3ee;border-radius:20px;display:block;position:relative;transition:background .2s}.toggle-track:after{content:"";position:absolute;height:11px;width:11px;left:2px;top:2px;background:white;border-radius:50%;box-shadow:0 1px 3px #0002;transition:transform .2s}.curve-toggle input:checked+.toggle-track{background:var(--blue)}.curve-toggle input:checked+.toggle-track:after{transform:translateX(11px)}.curve-toggle input:focus-visible+.toggle-track{outline:3px solid #80a0ff;outline-offset:4px}.chart-wrapper{position:relative;flex:1;min-height:234px;display:flex;align-items:center;padding:0 14px 0 6px;margin-top:4px}.chart-wrapper>svg{display:block;width:100%;height:auto;overflow:visible}.chart-empty{position:absolute;inset:40% 12% auto;text-align:center;pointer-events:none;line-height:1.7;background:#ffffffd9;padding:8px 3px}.chart-empty>span{display:block;font-size:0.75rem;color:#8794a8;word-break:keep-all}.chart-empty small{display:block;font-size:0.75rem;color:#66748a;margin-top:3px}.chart-summary{display:grid;grid-template-columns:.85fr .85fr 1.3fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:8px 20px 0;padding:14px 0;gap:10px}.chart-summary>div{min-width:0}.chart-summary>div+div{border-left:1px solid var(--line);padding-left:12px}.chart-summary span{font-size:0.75rem;display:block;color:#66748a;margin-bottom:6px;white-space:nowrap}.chart-summary b{font-size:0.9375rem;font-weight:550;display:block;line-height:1.5;overflow-wrap:anywhere}.chart-footnote{font-size:0.75rem;color:#66748a;padding:12px 20px 16px;line-height:1.5}.graph-run{cursor:pointer}.graph-run circle{transition:r .1s}.graph-run:hover circle,.graph-run:focus circle{r:7}
+.records-panel{overflow:hidden;margin-bottom:20px}.records-heading{padding:23px 24px 20px;display:flex;justify-content:space-between;align-items:center;gap:15px}.records-title-row{display:flex;align-items:center;gap:8px}.records-title-row h2{font-size:1.062rem}.record-count{background:#eef2f8;color:#66748a;font-size:0.75rem;font-family:var(--mono);padding:0 7px;border-radius:4px;line-height:22px}.records-heading p{font-size:0.75rem;color:#66748a;margin-top:4px}.record-actions{display:flex;align-items:center;gap:2px}.record-actions .button{font-size:0.75rem;min-height:35px;padding:6px 9px;gap:5px}.record-actions .icon{width:15px;height:15px}.action-divider{height:16px;border-left:1px solid var(--line);margin:0 5px}.reset-button:hover:not(:disabled){color:#bf4045;background:#fff3f3}.table-scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap;font-size:0.8125rem}th{font-size:0.75rem;font-weight:500;color:#66748a;background:#f8fafd;border-top:1px solid #edf1f6;border-bottom:1px solid var(--line);padding:11px 20px}th:first-child,td:first-child{padding-left:25px}th:last-child,td:last-child{padding-right:22px;text-align:right;width:52px}td{padding:14px 20px;border-bottom:1px solid #edf1f6;color:#647187}tbody tr{transition:background .15s}tbody tr:hover,tbody tr.selected-row{background:#f6f8ff}.run-select{border:0;background:none;display:block;font-family:var(--mono);font-size:0.75rem;color:#66748a;padding:4px 0;white-space:nowrap}.table-temp{font-family:var(--mono);font-size:1rem;color:#263652;font-weight:550}.table-temp small{font-size:0.75rem;font-weight:400;color:#98a2b2;margin-left:3px}.color-chip{display:inline-flex;align-items:center;gap:7px;font-size:0.75rem}.color-chip>i{display:block;height:10px;width:10px;border-radius:50%;flex:none}.score-cell{display:flex;align-items:center;gap:12px}.score-dashes{display:flex;gap:4px}.score-dashes i{width:15px;height:5px;background:#e6ebf3;border-radius:2px}.score-dashes i.filled{background:#6383ec}.score-cell strong{font:550 14px var(--mono);color:#2a3d62}.score-cell strong small{font-size:0.75rem;color:#66748a;font-weight:400}.delete-run{background:transparent;border:0;padding:5px;color:#aab4c3;display:inline-flex}.delete-run:hover{color:#bd3c46}.delete-run .icon{width:15px;height:15px}.records-empty{min-height:131px;padding:26px;display:flex;align-items:center;justify-content:center;gap:13px}.empty-icon{display:grid;place-items:center;width:39px;height:39px;background:#f1f4f9;color:#9ca9bd;border-radius:10px}.empty-icon .icon{width:18px;height:18px}.records-empty b{font-size:0.8125rem;font-weight:500;color:#66748a}.records-empty p{font-size:0.75rem;color:#66748a;margin-top:3px}.empty-start{background:none;border:0;color:#96a5be;padding:8px;display:grid;place-items:center;margin-left:7px}.empty-start:hover{color:var(--blue)}.records-footer{display:flex;justify-content:space-between;padding:11px 24px;background:#fafbfd;color:#66748a;font-size:0.75rem;border-top:1px solid #edf1f6}
+.model-details{box-shadow:none;overflow:hidden}.model-details summary{display:flex;align-items:center;justify-content:space-between;gap:15px;cursor:pointer;list-style:none;padding:20px 23px}.model-details summary::-webkit-details-marker{display:none}.model-details summary>div{display:flex;align-items:center;gap:9px}.model-details summary>div>.icon{color:#8190a8;width:17px;height:17px}.model-details summary b{font-size:0.8125rem;font-weight:550}.model-details summary span{font-size:0.75rem;color:#66748a;margin-left:10px}.details-chevron{width:15px;height:15px;color:#8d9bb0;transition:transform .2s}.model-details[open] .details-chevron{transform:rotate(180deg)}.model-content{padding:25px;display:grid;grid-template-columns:1fr 1fr;gap:35px;border-top:1px solid var(--line)}.model-content h3{font-size:1.125rem;margin:7px 0 12px}.model-content p:not(.eyebrow){font-size:0.875rem;color:var(--secondary);line-height:1.9;word-break:keep-all;margin-bottom:13px}.model-callout{background:#eef3ff;border-left:3px solid #8da6f5;padding:15px 17px;margin:19px 0}.model-callout b{font-size:0.875rem;color:#4161a4}.model-callout p{margin:5px 0 0!important;font-size:0.8125rem!important}.sources{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}.sources a{font-size:0.75rem;color:#587aca;text-decoration:underline;text-underline-offset:3px}.formula{background:#f6f8fb;border:1px solid var(--line);border-radius:9px;padding:17px;margin:12px 0}.formula span{font-size:0.75rem;color:#66748a;display:block;margin:0 0 6px}.formula code{display:block;font:0.75rem var(--mono);overflow-wrap:anywhere;margin-bottom:15px;color:#344762;line-height:1.8}.formula code:last-child{margin:0}.model-content .parameter-note{font-size:0.75rem!important}.diagnostic-heading{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:16px;margin-top:14px;font-size:0.8125rem}.diagnostic-heading>span{font-family:var(--mono);color:var(--blue)}.diagnostics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.diagnostics>div{background:#f8fafc;border-radius:6px;padding:10px 12px}.diagnostics span{display:block;font-size:0.75rem;color:#66748a}.diagnostics strong{display:block;font:0.875rem var(--mono);color:#374b6c;margin-top:7px}.thresholds{margin-top:18px}.thresholds b{font-size:0.75rem}.thresholds p{font-size:0.75rem!important;color:#91a0b5!important;margin:5px 0 0!important}.page-footer{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:27px 2px 26px;color:#66748a;font-size:0.75rem}.page-footer>span{font-family:var(--mono);letter-spacing:1px}.page-footer p{margin-right:auto;margin-left:6px;font-size:0.75rem}
+.toast{position:fixed;bottom:28px;left:50%;z-index:50;background:#172641;color:white;border:1px solid #35435c;border-radius:9px;box-shadow:0 8px 25px #14243d25;padding:12px 18px;display:flex;align-items:center;gap:9px;max-width:calc(100vw - 32px);font-size:0.8125rem;opacity:0;transform:translate(-50%,12px);pointer-events:none;transition:opacity .2s,transform .2s}.toast.visible{opacity:1;transform:translate(-50%,0)}.toast .icon{color:#86b8a6;width:16px;height:16px}.toast.error .icon{color:#e9a0a0}dialog{border:1px solid var(--line);border-radius:15px;padding:28px;width:min(420px,calc(100vw - 32px));color:var(--ink);box-shadow:0 20px 80px #0003}dialog::backdrop{background:#13233e77;backdrop-filter:blur(3px)}dialog h2{font-size:1.188rem;margin-bottom:10px}dialog p{font-size:0.875rem;line-height:1.8;color:var(--secondary)}.dialog-icon{width:41px;height:41px;border-radius:10px;display:grid;place-items:center;background:#fff0f0;color:#bb4b52;margin-bottom:16px}.dialog-actions{display:flex;gap:9px;justify-content:flex-end;margin-top:24px}.dialog-actions>.button{font-size:0.875rem}#copy-dialog textarea{width:100%;min-height:150px;padding:10px;border:1px solid #cbd5e1;border-radius:6px;margin:15px 0;font-size:0.875rem;resize:vertical}.hidden{display:none!important}
+@keyframes reaction-pulse{50%{border-color:#7699e9;box-shadow:0 0 0 6px #6790ee0a}}@keyframes drop-in{0%{transform:translateY(-10px);opacity:0}50%{opacity:1}100%{transform:translateY(8px);opacity:0}}
+@media(min-width:1600px){.workspace{padding-top:42px}.experiment-grid{grid-template-columns:1fr 1.05fr 1.45fr}.panel-heading{min-height:70px}.control-panel{padding-bottom:24px}.chart-wrapper{min-height:260px}.sample-window{height:156px}.assay-ring{width:128px;height:128px}.assay-swatch{width:104px;height:104px}}
+@media(max-width:1200px){.header-inner,.workspace{padding-left:25px;padding-right:25px}.experiment-grid{grid-template-columns:minmax(255px,.9fr) minmax(290px,1fr)}.chart-panel{grid-column:1/-1}.chart-wrapper{height:auto;min-height:240px;max-height:340px;justify-content:center}.chart-wrapper>svg{width:100%;max-width:850px;max-height:320px}.chart-summary{grid-template-columns:1fr 1fr 1fr;padding:16px 0}.chart-summary b{font-size:1.125rem}.chart-summary span{font-size:0.75rem}.chart-controls,.chart-footnote{font-size:0.75rem}.curve-toggle{font-size:0.75rem}.reference-heading>span{font-size:0.75rem}.observation-body{margin-left:22px;margin-right:22px}.color-reference{padding-left:24px;padding-right:24px}.sample-window{height:156px}.protocol-strip{grid-template-columns:1.5fr repeat(5,1fr)}.protocol-heading{padding:13px;gap:8px}.protocol-heading div>span{display:none}.protocol-item{padding:2px 12px}.protocol-item>span{font-size:0.75rem}.protocol-item strong{font-size:1.125rem}.control-note{font-size:0.75rem}.chart-empty{inset:43% 15% auto}.chart-empty>span{font-size:0.875rem}.chart-empty small{font-size:0.75rem}}
+@media(max-width:760px){.site-header{height:66px}.header-inner{padding:0 18px;gap:20px}.brand{font-size:0.75rem;gap:8px;letter-spacing:.5px}.brand-mark{height:29px;width:29px;font-size:1.438rem}.site-header nav{gap:17px;font-size:0.75rem}.site-header nav a:last-child{display:none}.share-button{padding:8px;min-height:38px}.share-button span{display:none}.workspace{padding:25px 18px 0}.page-intro{margin-bottom:20px;align-items:flex-start;position:relative;gap:10px}.eyebrow{font-size:0.75rem;letter-spacing:1px}.page-intro h1{font-size:1.5rem;letter-spacing:-1px}.intro-copy{font-size:0.8125rem;margin-top:5px}.model-badge{font-size:0.75rem;gap:4px;padding:5px 7px;position:absolute;right:0;top:0}.model-badge .icon{width:12px;height:12px}.page-intro .eyebrow{margin-bottom:11px;max-width:190px;line-height:1.6;font-size:0.75rem;letter-spacing:.5px}.protocol-strip{grid-template-columns:repeat(5,1fr);padding:11px 0;min-height:auto;margin-bottom:18px;border-radius:11px}.protocol-heading{grid-column:1/-1;padding:0 13px 9px;border-bottom:1px solid var(--line);margin-bottom:10px}.protocol-heading b{font-size:0.75rem}.protocol-heading div>span{display:inline;margin-left:8px;font-size:0.75rem}.protocol-heading>div{display:flex;align-items:center}.protocol-icon{height:22px;width:22px;background:transparent;border-radius:0}.protocol-icon .icon{height:15px;width:15px}.protocol-item{padding:0 8px;text-align:center}.protocol-item:nth-child(2){border-left:0}.protocol-item>span{font-size:0.75rem;letter-spacing:-.6px;white-space:normal;word-break:keep-all}.protocol-item strong{font-size:1rem}.protocol-item small{font-size:0.75rem}.experiment-grid{gap:16px;grid-template-columns:1fr}.chart-panel{grid-column:auto}.panel-heading{min-height:60px;padding:18px 21px}.panel-heading h2{font-size:1rem}.control-panel{padding-left:22px;padding-right:22px}.control-panel .panel-heading{margin-bottom:18px}.temperature-display{margin-top:9px;margin-bottom:18px}.temperature-presets button{font-size:0.875rem;min-height:39px}.temperature-number input{font-size:4rem;width:104px}.field-label{font-size:0.875rem}.field-label>span{font-size:0.75rem}.step-button{width:38px;height:38px}.run-button{min-height:49px;font-size:1rem}.batch-button{min-height:43px;font-size:0.875rem}.control-note{font-size:0.75rem}.process-track{margin-top:18px}.process-track>div{font-size:0.75rem}.observation-body{margin:17px 20px 0}.sample-meta{font-size:0.75rem}.sample-window{height:172px}.assay-ring{height:140px;width:140px}.assay-swatch{height:116px;width:116px}.sample-crosshair.horizontal{width:190px}.sample-crosshair.vertical{height:160px}.observation-result{padding:7px 20px 18px}.reading-label{font-size:0.75rem}.reading-value strong{font-size:3.25rem}.reading-copy{max-width:160px}.reading-copy b{font-size:1rem}.reading-copy>span{font-size:0.75rem}.observation-status{height:38px;font-size:0.75rem}.color-reference{padding:20px 23px}.reference-heading b{font-size:0.875rem}.reference-heading>span{font-size:0.75rem}.scale-swatch{height:26px}.scale-item>span:last-child{font-size:0.75rem}.scale-endpoints{font-size:0.75rem}.chart-wrapper{min-height:195px;padding:5px 8px 0 0}.chart-controls{padding-left:20px;padding-right:20px;font-size:0.75rem}.curve-toggle{font-size:0.75rem}.chart-summary{margin-left:18px;margin-right:18px;gap:5px}.chart-summary span{font-size:0.75rem}.chart-summary b{font-size:0.875rem}.chart-footnote{font-size:0.75rem}.chart-empty{inset:38% 12% auto}.chart-empty>span{font-size:0.75rem}.chart-empty small{font-size:0.75rem}.records-heading{padding:20px 19px 15px;flex-direction:column;align-items:flex-start;gap:12px}.record-actions{align-self:stretch;justify-content:flex-start;gap:5px}.record-actions .button{font-size:0.75rem;padding:7px 8px}.record-actions .reset-button{margin-left:auto}.action-divider{display:none}table{min-width:580px}th{font-size:0.75rem;padding:12px 14px}td{padding:13px 14px;font-size:0.8125rem}.records-empty{padding:22px 18px;gap:10px;min-height:137px}.records-empty b{font-size:0.75rem}.records-empty p{font-size:0.75rem}.records-footer{padding:10px 18px;gap:4px;flex-direction:column;font-size:0.75rem}.model-details summary{padding:18px}.model-details summary b{font-size:0.8125rem}.model-details summary span{display:none}.model-content{grid-template-columns:1fr;padding:20px;gap:25px}.model-content p:not(.eyebrow){font-size:0.875rem}.formula code{font-size:0.75rem}.page-footer{padding:22px 0;gap:10px;flex-wrap:wrap}.page-footer>span:last-child{display:none}.page-footer p{font-size:0.75rem;margin-left:auto;margin-right:0}.toast{font-size:0.75rem;padding:11px 14px;bottom:20px;width:max-content;word-break:keep-all}.diagnostics strong{font-size:0.8125rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{.site-header,.control-panel,.model-details,.record-actions,.page-footer,.share-button,.toast,.empty-start{display:none!important}body{background:white}.workspace{max-width:none;padding:0}.experiment-grid{grid-template-columns:1fr 1.5fr}.chart-panel{grid-column:auto}.protocol-strip{break-inside:avoid}.panel{box-shadow:none;break-inside:avoid}.records-footer{display:none}}
+
+/* Reading sizes and compact instrument controls. */
+.field-label,.temperature-presets button,.batch-button,.reference-heading b,.chart-controls,.curve-toggle,.record-actions .button,.model-details summary b{font-size:0.875rem}
+.protocol-item>span{font-size:0.75rem}.protocol-heading div>span{font-size:0.75rem}.protocol-heading{padding-left:16px;padding-right:16px}
+.control-panel .panel-heading{margin-bottom:16px}.temperature-display{margin-top:10px;margin-bottom:14px}.temperature-number input{font-size:3.5rem;line-height:1.15}
+.input-error:empty{display:none}.input-error:not(:empty){margin-top:10px;min-height:0}.run-button{margin-top:19px}.process-track{margin-top:18px;padding-top:15px}.process-track>div{flex-direction:row;gap:5px;font-size:0.75rem}.process-track i{font-size:0.6875rem;width:18px;height:18px}.track-line{margin-top:9px}
+.chart-controls{flex-wrap:wrap;row-gap:10px}.chart-legend,.curve-toggle{font-size:0.75rem}.chart-summary span{font-size:0.75rem}.chart-summary b{font-size:1rem}.chart-footnote{font-size:0.75rem}
+.reference-heading{flex-wrap:wrap;gap:3px}.reference-heading>span{font-size:0.75rem;text-align:left}.reading-label,.reading-description,.sample-meta,.observation-status,.scale-endpoints{font-size:0.75rem}.quiet-label{font-size:0.75rem}
+.model-content p:not(.eyebrow){font-size:1rem}.model-callout p{font-size:0.875rem!important}.model-content .parameter-note{font-size:0.8125rem!important}.formula code{font-size:0.8125rem}.formula span{font-size:0.75rem}.model-content .thresholds p{font-size:0.75rem!important}
+.records-heading p,.records-footer,.records-empty p{font-size:0.75rem}.records-empty b{font-size:0.875rem}.records-title-row h2{font-size:1.125rem}table{font-size:0.875rem}th{font-size:0.75rem}.color-chip{font-size:0.875rem}.run-select{font-size:0.8125rem}
+@media(max-width:760px){.brand{font-size:0.8125rem}.page-intro .eyebrow{font-size:0.625rem}.model-badge{font-size:0.6875rem}.protocol-strip{grid-template-columns:repeat(3,1fr);row-gap:10px}.protocol-heading{margin-bottom:1px}.protocol-item{padding:0 10px}.protocol-item:nth-child(5){border-left:0}.protocol-item>span{font-size:0.75rem;letter-spacing:0}.protocol-item strong{font-size:1.125rem}.protocol-heading div>span{font-size:0.75rem}.control-panel{padding-bottom:19px}.temperature-number input{font-size:3.75rem}.temperature-presets button{font-size:0.875rem}.process-track>div{font-size:0.75rem}.chart-summary span{font-size:0.75rem;white-space:normal}.chart-summary b{font-size:0.875rem}.chart-controls{font-size:0.75rem}.curve-toggle{font-size:0.75rem}.chart-wrapper{min-height:270px;max-height:none}.reference-heading>span{font-size:0.75rem}.record-actions .button{font-size:0.8125rem}.model-details summary b{font-size:0.875rem}.page-footer>span{font-size:0.6875rem}.page-footer p{font-size:0.75rem}.toast{font-size:0.875rem}}
+
+@media(max-width:760px){.page-intro{display:block}.page-intro .eyebrow{font-size:0.75rem;max-width:none}.model-badge{font-size:0.75rem;position:static;display:inline-flex;margin-top:10px}.page-footer>span{font-size:0.75rem}}
+.process-track i{font-size:0.75rem}
+
+/* v2: 반응 시간, 저온 보정, 실험값 비교 */
+.time-value{margin-left:auto;font-size:1rem;color:var(--ink)}
+.time-slider{background:#d5deed;margin-top:12px}
+.time-labels{margin-bottom:16px}
+.temperature-presets+.input-error{margin-bottom:10px}
+.low-toggle{margin-bottom:18px;gap:10px;white-space:normal;padding:11px 13px;background:var(--blue-soft);border-radius:9px}
+.low-toggle .toggle-track{flex:none}
+.low-toggle b{display:block;font-size:.875rem;color:var(--ink)}
+.low-toggle small{font-size:.75rem;color:var(--secondary)}
+.compare-panel{margin-bottom:22px}
+.compare-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;padding:20px 22px}
+.compare-lead{font-size:.875rem;font-weight:600;margin:0 0 12px}
+.compare-body table{min-width:0;font-size:.9375rem}
+.compare-body th,.compare-body td{padding:11px 10px}
+.compare-body tbody th{background:none;border-top:0;font-size:1rem;font-weight:650;color:var(--ink)}
+.compare-body td b{color:var(--ink)}
+.compare-body td small{margin-left:7px;font-size:.8125rem}
+.compare-body .match{color:#24704a}
+.compare-body .gap{color:#b3321f;font-weight:650}
+.compare-body select{font:inherit;font-size:1rem;min-height:40px;padding:4px 8px;border:1px solid #c8d2e0;border-radius:8px;background:#fff;color:var(--ink)}
+.compare-summary{font-size:1rem;font-weight:650;margin:16px 0}
+.compare-caution{font-size:.875rem;line-height:1.6;color:var(--secondary);background:#fff8e8;border-radius:9px;padding:12px 14px;margin:0}
+.compare-caution b{display:block;color:var(--ink)}
+.time-chart svg{display:block;width:100%;height:280px}
+.time-chart .chart-footnote{padding:0;margin:10px 0 0;text-align:left;line-height:1.5}
+@media(max-width:900px){.compare-body{grid-template-columns:minmax(0,1fr);padding:18px 16px}}
+.table-scroll{position:relative}
+.control-panel .temperature-presets{margin-bottom:18px}
+.control-panel #temp-help:empty{display:none}
+
+</style>
+  <script type="module">
+const MODEL_VERSION = 'amylase-educational-v2-lowtemp';
+const PROTOCOL = Object.freeze({ timeMin: 5, pH: 7, enzyme: 1, starch: 1, readingTemp: 25 });
+const PARAMETERS = Object.freeze({ R: 8.314, EaReaction: 58000, AReaction: 3.5e9, EaDeactivation: 160000, ADeactivation: 1e26 });
+// v2: 20℃ 미만에서 반응을 추가로 늦추는 보정. 8℃ 실험값(0점) 하나에 맞춘 가정이다.
+const LOW_TEMP = Object.freeze({ below: 20, extraEa: 50000 });
+const THRESHOLDS = Object.freeze([0.12, 0.30, 0.50, 0.70, 0.88]);
+const TIME_RANGE = Object.freeze({ min: 1, max: 10 });
+const COLORS = Object.freeze([
+  { name: '진한 청람색', hex: '#1d2948', description: '녹말이 거의 분해되지 않음' },
+  { name: '청자색', hex: '#3c4068', description: '녹말 분해가 매우 적음' },
+  { name: '보라색', hex: '#695379', description: '녹말 분해가 적음' },
+  { name: '적갈색', hex: '#855653', description: '녹말 분해가 어느 정도 진행됨' },
+  { name: '갈색', hex: '#9a6b37', description: '녹말이 많이 분해됨' },
+  { name: '황갈색', hex: '#cd963e', description: '청람색 반응이 거의 나타나지 않음' }
+]);
+function validateTemperature(value) {
+  if (typeof value !== 'number' || !Number.isInteger(value) || value < 5 || value > 80) {
+    throw new RangeError('온도는 5~80℃ 사이의 정수로 입력해주세요.');
+  }
+  return value;
+}
+function lowTempFactor(temperature) {
+  if (temperature >= LOW_TEMP.below) return 1;
+  const k = temperature + 273.15, k0 = LOW_TEMP.below + 273.15;
+  return Math.exp(-(LOW_TEMP.extraEa / PARAMETERS.R) * (1 / k - 1 / k0));
+}
+function calculate(temperature, { timeMin = PROTOCOL.timeMin, lowTemp = true } = {}) {
+  validateTemperature(temperature);
+  const kelvin = temperature + 273.15;
+  const p = PARAMETERS;
+  const factor = lowTemp ? lowTempFactor(temperature) : 1;
+  const kr = factor * p.AReaction * Math.exp(-p.EaReaction / (p.R * kelvin));
+  const kd = p.ADeactivation * Math.exp(-p.EaDeactivation / (p.R * kelvin));
+  const cumulative = kr * (-Math.expm1(-kd * timeMin)) / kd;
+  const D = -Math.expm1(-cumulative);
+  const score = THRESHOLDS.filter(threshold => D >= threshold).length;
+  return { temperature, timeMin, lowTemp, factor, score, D, kr, kd, remainingActivity: Math.exp(-kd * timeMin), cumulative };
+}
+function chartX(temperature, width = 700) { return 48 + ((temperature - 5) / 75) * (width - 70); }
+function chartY(score) { return 230 - (score / 5) * 194; }
+
+
+const $ = id => document.getElementById(id);
+const EXPERIMENT_TEMPS = [8, 35, 58];
+const CURVE_COLORS = { 8: '#2854e8', 35: '#a8690b', 58: '#c2402c' };
+const state = { temperature: 8, timeMin: PROTOCOL.timeMin, lowTemp: true, measured: { 8: 0, 35: 5, 58: 2 }, records: [], selectedId: null, counter: 0, busy: false, showModel: false };
+let toastTimeout;
+const icon = name => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+function toast(message, error = false) {
+  clearTimeout(toastTimeout);
+  $('toast-text').textContent = message;
+  $('toast').classList.toggle('error', error);
+  $('toast').classList.add('visible');
+  toastTimeout = setTimeout(() => $('toast').classList.remove('visible'), 3200);
+}
+function setTemperature(value) {
+  validateTemperature(value);
+  state.temperature = value;
+  $('temperature-input').value = String(value);
+  $('temperature-range').value = String(value);
+  $('temp-help').textContent = '';
+  $('temperature-input').removeAttribute('aria-invalid');
+  document.querySelectorAll('[data-temp]').forEach(button => {
+    const selected = Number(button.dataset.temp) === value;
+    button.classList.toggle('selected', selected);
+    button.setAttribute('aria-pressed', String(selected));
+  });
+  updateDiagnostics();
+}
+const settings = () => ({ timeMin: state.timeMin, lowTemp: state.lowTemp });
+const clock = minutes => `${String(Math.floor(minutes)).padStart(2, '0')}:${String(Math.round(minutes % 1 * 60)).padStart(2, '0')}`;
+function applySettings() {
+  $('time-value').textContent = String(state.timeMin);
+  $('protocol-time').textContent = String(state.timeMin);
+  $('time-range').value = String(state.timeMin);
+  $('low-temp').checked = state.lowTemp;
+  $('playback-note').textContent = `가상 ${state.timeMin}분의 반응을 약 2초로 재생해요.`;
+  updateDiagnostics(); renderChart(); renderCompare(); renderTimeChart();
+}
+function renderCompare() {
+  let before = 0, after = 0, entered = 0;
+  for (const temperature of EXPERIMENT_TEMPS) {
+    const real = state.measured[temperature];
+    for (const lowTemp of [false, true]) {
+      const { score } = calculate(temperature, { timeMin: state.timeMin, lowTemp });
+      const cell = $(`compare-${temperature}-${lowTemp ? 'after' : 'before'}`);
+      const gap = real === null ? null : score - real;
+      cell.innerHTML = `<b>${score}점</b><small class="${gap === 0 ? 'match' : 'gap'}">${gap === null ? '' : gap === 0 ? '일치' : `${gap > 0 ? '+' : '−'}${Math.abs(gap)}`}</small>`;
+      if (gap === 0) lowTemp ? after++ : before++;
+    }
+    if (real !== null) entered++;
+  }
+  $('compare-badge').textContent = `반응 ${state.timeMin}분`;
+  $('compare-summary').textContent = entered ? `실험과 일치한 온도: 보정 전 ${before}/${entered} → 보정 후 ${after}/${entered}` : '실험 점수를 입력해주세요.';
+}
+function buildCompare() {
+  $('compare-rows').innerHTML = EXPERIMENT_TEMPS.map(t => `<tr><th scope="row">${t}℃</th><td><select id="measured-${t}" data-measured="${t}" aria-label="${t}℃ 실제 실험 점수"><option value="">—</option>${COLORS.map((_, i) => `<option value="${i}"${state.measured[t] === i ? ' selected' : ''}>${i}점</option>`).join('')}</select></td><td id="compare-${t}-before"></td><td id="compare-${t}-after"></td></tr>`).join('');
+}
+function renderTimeChart() {
+  const svg = $('time-chart');
+  const width = Math.max(260, Math.round(svg.getBoundingClientRect().width) || 560), height = 280;
+  const left = 40, right = width - 58, top = 14, bottom = 236;
+  const x = t => left + t / TIME_RANGE.max * (right - left), y = D => bottom - D * (bottom - top);
+  svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+  let content = `<title>반응 시간과 녹말 분해</title><line x1="${left}" y1="${bottom}" x2="${right}" y2="${bottom}" stroke="#cfd7e3"/>`;
+  THRESHOLDS.forEach(value => { content += `<line x1="${left}" y1="${y(value)}" x2="${right}" y2="${y(value)}" stroke="#e1e7ef" stroke-dasharray="3 5"/>`; });
+  [0, ...THRESHOLDS].forEach((value, score) => { content += `<text x="${left - 8}" y="${(y(value) + y([...THRESHOLDS, 1][score])) / 2 + 4}" text-anchor="end" font-size="12" fill="#5e6c81">${score}점</text>`; });
+  for (const t of [0, 2, 4, 6, 8, 10]) content += `<text x="${x(t)}" y="${bottom + 19}" text-anchor="middle" font-size="12" fill="#5e6c81">${t}</text>`;
+  content += `<text x="${right}" y="${height - 5}" text-anchor="end" font-size="12" fill="#5e6c81">반응 시간 (분)</text><line x1="${x(state.timeMin)}" y1="${top}" x2="${x(state.timeMin)}" y2="${bottom}" stroke="#17233a" stroke-width="1.5"/>`;
+  const curve = (temperature, lowTemp) => Array.from({ length: 101 }, (_, i) => { const t = i / 10; return `${i ? 'L' : 'M'} ${x(t).toFixed(1)} ${y(calculate(temperature, { timeMin: t, lowTemp }).D).toFixed(1)}`; }).join(' ');
+  if (state.lowTemp) content += `<path d="${curve(8, false)}" fill="none" stroke="${CURVE_COLORS[8]}" stroke-width="2" stroke-dasharray="3 5" opacity=".65"/>`;
+  for (const temperature of EXPERIMENT_TEMPS) {
+    const color = CURVE_COLORS[temperature], end = calculate(temperature, { ...settings(), timeMin: TIME_RANGE.max }).D;
+    content += `<path d="${curve(temperature, state.lowTemp)}" fill="none" stroke="${color}" stroke-width="2.5"/><circle cx="${x(state.timeMin)}" cy="${y(calculate(temperature, settings()).D)}" r="5" fill="${color}" stroke="white" stroke-width="2"/><text x="${right + 8}" y="${y(end) + 4}" font-size="13" font-weight="600" fill="${color}">${temperature}℃</text>`;
+  }
+  svg.innerHTML = content;
+}
+function readTemperatureInput() {
+  const raw = $('temperature-input').value.trim();
+  try {
+    if (raw === '') throw new RangeError('온도를 입력해주세요.');
+    const value = validateTemperature(Number(raw));
+    setTemperature(value);
+    return value;
+  } catch (error) {
+    $('temp-help').textContent = error.message;
+    $('temperature-input').setAttribute('aria-invalid', 'true');
+    return null;
+  }
+}
+function setBusy(value) {
+  state.busy = value;
+  for (const id of ['temperature-input', 'temperature-range', 'decrease-temp', 'increase-temp', 'run-btn', 'batch-btn', 'time-range', 'low-temp']) $(id).disabled = value;
+  document.querySelectorAll('[data-temp], .delete-run, .run-select').forEach(button => button.disabled = value);
+  $('run-btn').querySelector('span').textContent = value ? '실험 진행 중…' : '실험 실행';
+  $('reset-btn').disabled = value || state.records.length === 0;
+}
+function setStage(stage) {
+  document.querySelectorAll('[data-stage]').forEach(item => item.classList.toggle('active', item.dataset.stage === stage));
+}
+function renderScale(score = null) {
+  $('color-scale').innerHTML = COLORS.map((color, index) => `<div class="scale-item${score === index ? ' current' : ''}" title="${index}점 · ${color.name}: ${color.description}"><span class="scale-swatch" style="background:${color.hex}"></span><span>${index}</span></div>`).join('');
+}
+function showResult(record) {
+  state.selectedId = record.id;
+  const color = COLORS[record.score];
+  $('observation-body').dataset.phase = 'complete';
+  $('sample-id').textContent = `SAMPLE ${String(record.id).padStart(3, '0')}`;
+  $('sample-temperature').textContent = `반응 ${record.temperature}℃ → 판독 25℃`;
+  $('assay-swatch').style.backgroundColor = color.hex;
+  $('reading-score').textContent = String(record.score);
+  $('reading-color').textContent = color.name;
+  $('reading-description').textContent = color.description;
+  $('status-text').textContent = '아이오딘 판독 완료';
+  $('virtual-time').textContent = clock(record.timeMin);
+  setStage('complete');
+  renderScale(record.score);
+}
+function clearObservation() {
+  state.selectedId = null;
+  $('observation-body').dataset.phase = 'idle';
+  $('sample-id').textContent = 'SAMPLE —';
+  $('sample-temperature').textContent = '25℃에서 판독';
+  $('assay-swatch').style.backgroundColor = '#e7ebf1';
+  $('reading-score').textContent = '—';
+  $('reading-color').textContent = '관찰 대기';
+  $('reading-description').textContent = '새 시료로 실험을 시작하세요.';
+  $('status-text').textContent = '반응 준비 완료';
+  $('virtual-time').textContent = '00:00';
+  setStage(null);
+  renderScale();
+}
+async function runOne(temperature) {
+  const run = settings();
+  setTemperature(temperature);
+  const id = state.counter + 1;
+  $('observation-body').dataset.phase = 'reaction';
+  $('sample-id').textContent = `SAMPLE ${String(id).padStart(3, '0')}`;
+  $('sample-temperature').textContent = `반응 온도 ${temperature}℃`;
+  $('assay-swatch').style.backgroundColor = '#e7ebf1';
+  $('reading-score').textContent = '—';
+  $('reading-color').textContent = '효소 반응 중';
+  $('reading-description').textContent = '같은 초기 조건의 새 시료';
+  $('status-text').textContent = `가상 ${run.timeMin}분 반응 진행`;
+  $('virtual-time').textContent = '00:00';
+  renderScale();
+  setStage('reaction');
+  for (let step = 1; step <= 5; step++) { await pause(220); $('virtual-time').textContent = clock(run.timeMin * step / 5); }
+  $('observation-body').dataset.phase = 'iodine';
+  $('reading-color').textContent = '아이오딘 첨가';
+  $('reading-description').textContent = '반응 종료 상태에서 색 판독';
+  $('status-text').textContent = '25℃에서 색 판독 중';
+  setStage('iodine');
+  await pause(650);
+  const result = { id, ...calculate(temperature, run) };
+  state.counter = id;
+  state.records.push(result);
+  showResult(result);
+  renderRecords();
+  renderChart();
+  return { id, temperature, score: result.score, color: COLORS[result.score].name };
+}
+async function runBatch(temperatures) {
+  if (!Array.isArray(temperatures) || temperatures.length < 1 || temperatures.length > 10) throw new RangeError('한 번에 1~10개의 온도를 실행할 수 있습니다.');
+  temperatures.forEach(validateTemperature);
+  if (state.busy) throw new Error('진행 중인 실험이 끝난 뒤 다시 실행해주세요.');
+  setBusy(true);
+  const results = [];
+  try {
+    for (const temperature of temperatures) results.push(await runOne(temperature));
+    toast(temperatures.length === 1 ? `${results[0].temperature}℃ · ${results[0].score}점으로 기록했어요.` : `${temperatures.length}개 온도의 비교 실험을 기록했어요.`);
+    return results;
+  } finally { setBusy(false); }
+}
+function scoreBars(score) { return `<span class="score-dashes" aria-hidden="true">${[1,2,3,4,5].map(level => `<i class="${level <= score ? 'filled' : ''}"></i>`).join('')}</span><strong>${score}<small> / 5</small></strong>`; }
+function renderRecords() {
+  $('records-body').innerHTML = state.records.map(record => `<tr class="${record.id === state.selectedId ? 'selected-row' : ''}"><td><button class="run-select" data-select="${record.id}" aria-label="실험 ${record.id}의 관찰 결과 보기" ${state.busy ? 'disabled' : ''}>#${String(record.id).padStart(2,'0')}</button></td><td><span class="table-temp">${record.temperature}<small>℃</small></span></td><td>${record.timeMin}분</td><td>${record.lowTemp ? '켬' : '끔'}</td><td><span class="color-chip"><i style="background:${COLORS[record.score].hex}"></i>${COLORS[record.score].name}</span></td><td><div class="score-cell">${scoreBars(record.score)}</div></td><td><button class="delete-run" data-delete="${record.id}" aria-label="실험 ${record.id} 삭제" ${state.busy ? 'disabled' : ''}>${icon('close')}</button></td></tr>`).join('');
+  $('record-count').textContent = String(state.records.length);
+  $('records-empty').classList.toggle('hidden', state.records.length > 0);
+  $('copy-btn').disabled = state.records.length === 0;
+  $('csv-btn').disabled = state.records.length === 0;
+  $('reset-btn').disabled = state.busy || state.records.length === 0;
+}
+function renderChart() {
+  const svg = $('result-chart');
+  const width = Math.max(280, Math.round(svg.getBoundingClientRect().width) || 640);
+  const endX = width - 22;
+  const xPosition = temperature => chartX(temperature, width);
+  svg.setAttribute('viewBox', `0 0 ${width} 280`);
+  let content = '<title>반응 온도와 녹말 분해 점수</title><desc>가로축은 5도부터 80도까지의 수치형 온도 축, 세로축은 0점부터 5점입니다.</desc>';
+  for (let score = 0; score <= 5; score++) {
+    const y = chartY(score);
+    content += `<line x1="48" y1="${y}" x2="${endX}" y2="${y}" stroke="#e7ecf3" stroke-dasharray="${score === 0 ? '0' : '3 5'}"/><text x="28" y="${y+4}" text-anchor="middle" font-size="12" fill="#64748b" font-family="monospace">${score}</text>`;
+  }
+  for (const temperature of [5,20,40,60,80]) {
+    const x = xPosition(temperature);
+    content += `<text x="${x}" y="254" text-anchor="middle" font-size="12" fill="#64748b" font-family="monospace">${temperature}</text>`;
+  }
+  content += `<text x="48" y="16" fill="#64748b" font-size="12">분해 점수</text><text x="${endX}" y="276" text-anchor="end" fill="#64748b" font-size="12">반응 온도 (℃)</text>`;
+  if (state.showModel) {
+    let path = `M ${xPosition(5)} ${chartY(calculate(5, settings()).score)}`;
+    for (let temperature=6; temperature<=80; temperature++) path += ` H ${xPosition(temperature)} V ${chartY(calculate(temperature, settings()).score)}`;
+    content += `<path d="${path}" fill="none" stroke="#afbcd4" stroke-width="2" stroke-dasharray="4 5"/><text x="${endX}" y="17" text-anchor="end" font-size="12" fill="#64748b">점선: 모델</text>`;
+  }
+  const byTemperature = new Map();
+  const sameSettings = record => record.timeMin === state.timeMin && record.lowTemp === state.lowTemp;
+  const others = new Map(state.records.filter(record => !sameSettings(record)).map(record => [`${record.temperature}/${record.timeMin}/${record.lowTemp}`, record]));
+  for (const record of others.values()) content += `<g class="graph-run" data-select="${record.id}" role="button" tabindex="0" aria-label="다른 설정의 기록: ${record.temperature}도 ${record.score}점, ${record.timeMin}분, 저온 보정 ${record.lowTemp ? '켬' : '끔'}"><title>${record.temperature}℃ · ${record.score}점 · ${record.timeMin}분 · 저온 보정 ${record.lowTemp ? '켬' : '끔'}</title><circle cx="${xPosition(record.temperature)}" cy="${chartY(record.score)}" r="5" fill="white" stroke="#8a99b3" stroke-width="2"/></g>`;
+  for (const record of state.records.filter(sameSettings)) {
+    const group = byTemperature.get(record.temperature) || { record, count:0 };
+    group.record = record; group.count++;
+    byTemperature.set(record.temperature, group);
+  }
+  const points = [...byTemperature.values()].sort((a,b) => a.record.temperature-b.record.temperature);
+  if (points.length > 1) {
+    const path = points.map(({record},i) => `${i ? 'L' : 'M'} ${xPosition(record.temperature)} ${chartY(record.score)}`).join(' ');
+    content += `<path d="${path}" fill="none" stroke="#4e72e7" stroke-width="2" stroke-linejoin="round"/>`;
+  }
+  points.forEach(({record,count}) => {
+    const x = xPosition(record.temperature), y = chartY(record.score);
+    const selected = record.id === state.selectedId;
+    if (selected) content += `<circle cx="${x}" cy="${y}" r="10" fill="#2854e813" stroke="#2854e825"/>`;
+    content += `<g class="graph-run" data-select="${record.id}" role="button" tabindex="0" aria-label="${record.temperature}도 ${record.score}점, ${count}회 실행. 관찰 결과 보기"><title>${record.temperature}℃ · ${record.score}점 · ${COLORS[record.score].name}${count>1 ? ` · ${count}회` : ''}</title><circle cx="${x}" cy="${y}" r="5" fill="#2854e8" stroke="white" stroke-width="2"/></g>`;
+  });
+  svg.innerHTML = content;
+  $('chart-empty').classList.toggle('hidden', state.records.length > 0 || state.showModel);
+  $('chart-count').textContent = `${state.records.length}회`;
+  $('unique-temperatures').textContent = points.length ? `${points.length}개` : '—';
+  if (points.length) {
+    const best = Math.max(...points.map(({record}) => record.score));
+    const temperatures = points.filter(({record}) => record.score === best).map(({record}) => record.temperature);
+    $('best-score').textContent = `${best} / 5점`;
+    $('best-temperature').textContent = `${temperatures.join(' · ')}℃`;
+  } else { $('best-score').textContent='—'; $('best-temperature').textContent='—'; }
+}
+function updateDiagnostics() {
+  const result = calculate(state.temperature, settings());
+  const format = n => n < 0.0001 && n > 0 ? n.toExponential(3) : n.toFixed(4);
+  $('diagnostic-temperature').textContent = `${state.temperature}℃`;
+  $('diagnostics').innerHTML = `<div><span>반응 속도 상수 kᵣ (min⁻¹)</span><strong>${format(result.kr)}</strong></div><div><span>불활성화 상수 k𝒹 (min⁻¹)</span><strong>${format(result.kd)}</strong></div><div><span>저온 보정 계수 f</span><strong>${result.factor.toFixed(4)}</strong></div><div><span>${result.timeMin}분 뒤 활성 효소의 상대량</span><strong>${format(result.remainingActivity)}</strong></div><div><span>모델 내부 지표 D → 점수</span><strong>${result.D.toFixed(4)} → ${result.score}점</strong></div>`;
+}
+function selectRecord(id) {
+  if (state.busy) return;
+  const record = state.records.find(item => item.id === id);
+  if (!record) return;
+  showResult(record); renderRecords(); renderChart();
+}
+function deleteRecord(id) {
+  if (state.busy) return;
+  state.records = state.records.filter(record => record.id !== id);
+  if (state.selectedId === id) {
+    if (state.records.length) showResult(state.records[state.records.length-1]);
+    else clearObservation();
+  }
+  renderRecords(); renderChart(); toast(`실험 #${String(id).padStart(2,'0')} 기록을 삭제했어요.`);
+}
+function clearRecords() {
+  if (state.busy) return;
+  state.records=[]; state.counter=0;
+  clearObservation(); renderRecords(); renderChart(); toast('실험 기록을 초기화했어요.');
+}
+async function copyText(text, message) {
+  try {
+    if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+    await navigator.clipboard.writeText(text);
+    toast(message);
+  } catch {
+    $('copy-fallback').value = text;
+    $('copy-dialog').showModal();
+    $('copy-fallback').focus(); $('copy-fallback').select();
+  }
+}
+function exportText() {
+  return '아밀레이스 실험 · 교육용 모델 예측값\n고정 조건: pH 7.0, 효소·녹말 상대농도 각각 1.0, 색 판독 25℃\n\n' + state.records.map((record,i) => `조건 ${i+1}: ${record.temperature}℃, ${record.timeMin}분, 저온 보정 ${record.lowTemp ? '켬' : '끔'} => AI 시뮬레이터 예측값 ${record.score}점 (${COLORS[record.score].name})`).join('\n') + '\n\n모델: '+MODEL_VERSION;
+}
+function downloadCSV() {
+  if (!state.records.length) return;
+  const rows = [['실험 번호','반응 온도(℃)','반응 시간(분)','저온 보정','pH','효소 상대농도','녹말 상대농도','판독 온도(℃)','녹말 분해 점수(0~5)','대표 색상','결과 종류','모델'],...state.records.map(record => [record.id,record.temperature,record.timeMin,record.lowTemp?'켬':'끔',PROTOCOL.pH,PROTOCOL.enzyme,PROTOCOL.starch,PROTOCOL.readingTemp,record.score,COLORS[record.score].name,'교육용 모델 예측',MODEL_VERSION])];
+  const csv = '\uFEFF' + rows.map(row => row.map(value => '"'+String(value).replaceAll('"','""')+'"').join(',')).join('\r\n');
+  const url = URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));
+  const a = document.createElement('a'); a.href=url; a.download='amylase-lab-results.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000);
+  toast('실험 기록을 CSV로 저장했어요.');
+}
+
+$('temperature-range').addEventListener('input',event => { if (!state.busy) setTemperature(Number(event.target.value)); });
+$('temperature-input').addEventListener('change',readTemperatureInput);
+$('temperature-input').addEventListener('keydown',event => { if(event.key==='Enter' && !state.busy) { const value=readTemperatureInput(); if(value!==null) runBatch([value]).catch(error=>toast(error.message,true)); } });
+$('decrease-temp').addEventListener('click',()=>setTemperature(Math.max(5,state.temperature-1)));
+$('increase-temp').addEventListener('click',()=>setTemperature(Math.min(80,state.temperature+1)));
+document.querySelectorAll('[data-temp]').forEach(button=>button.addEventListener('click',()=>setTemperature(Number(button.dataset.temp))));
+$('run-btn').addEventListener('click',()=>{const value=readTemperatureInput();if(value!==null)runBatch([value]).catch(error=>toast(error.message,true));});
+$('batch-btn').addEventListener('click',()=>runBatch(EXPERIMENT_TEMPS).catch(error=>toast(error.message,true)));
+$('time-range').addEventListener('input',event=>{if(!state.busy){state.timeMin=Number(event.target.value);applySettings();}});
+$('low-temp').addEventListener('change',event=>{if(!state.busy){state.lowTemp=event.target.checked;applySettings();}});
+$('compare-rows').addEventListener('change',event=>{const key=event.target.dataset.measured;if(key){state.measured[key]=event.target.value===''?null:Number(event.target.value);renderCompare();}});
+$('model-curve').addEventListener('change',event=>{state.showModel=event.target.checked;renderChart();});
+$('records-body').addEventListener('click',event=>{const deleted=event.target.closest('[data-delete]');if(deleted)deleteRecord(Number(deleted.dataset.delete));const selected=event.target.closest('[data-select]');if(selected)selectRecord(Number(selected.dataset.select));});
+$('result-chart').addEventListener('click',event=>{const selected=event.target.closest('[data-select]');if(selected)selectRecord(Number(selected.dataset.select));});
+$('result-chart').addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){const selected=event.target.closest('[data-select]');if(selected){event.preventDefault();selectRecord(Number(selected.dataset.select));}}});
+$('copy-btn').addEventListener('click',()=>{if(state.records.length)copyText(exportText(),'설문지에 붙여 넣을 결과를 복사했어요.');});
+$('csv-btn').addEventListener('click',downloadCSV);
+$('share-btn').addEventListener('click',()=>copyText(location.origin+location.pathname,'시뮬레이터 주소를 복사했어요.'));
+$('reset-btn').addEventListener('click',()=>{if(!state.busy&&state.records.length){$('reset-dialog').returnValue='cancel';$('reset-dialog').showModal();}});
+$('reset-dialog').addEventListener('close',()=>{if($('reset-dialog').returnValue==='confirm')clearRecords();});
+$('empty-start').addEventListener('click',()=>{$('control-title').scrollIntoView({behavior:'smooth',block:'center'});$('temperature-input').focus({preventScroll:true});});
+for (const id of ['model-link','model-badge']) $(id).addEventListener('click',()=>{$('model-details').open=true;});
+for (const dialog of document.querySelectorAll('dialog')) dialog.addEventListener('click',event=>{if(event.target===dialog){const box=dialog.getBoundingClientRect();if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)dialog.close('cancel');}});
+
+buildCompare(); renderScale(); renderRecords(); setTemperature(8); applySettings();
+let resizeFrame;
+window.addEventListener('resize', () => { cancelAnimationFrame(resizeFrame); resizeFrame=requestAnimationFrame(()=>{renderChart();renderTimeChart();}); });
+
+// Optional WebMCP: the same state and actions as the visible experiment controls.
+const modelContext = document.modelContext;
+if (modelContext?.registerTool) {
+  const lifecycle = new AbortController();
+  const register = tool => {try {Promise.resolve(modelContext.registerTool(tool,{signal:lifecycle.signal})).catch(()=>{});} catch {/* Browser feature unavailable. */}};
+  register({name:'read_amylase_experiment',description:'Read the current temperature, fixed protocol, experiment records, and busy state.',inputSchema:{type:'object',properties:{},additionalProperties:false},annotations:{readOnlyHint:true,untrustedContentHint:false},execute:()=>({temperature:state.temperature,...settings(),busy:state.busy,protocol:PROTOCOL,model:MODEL_VERSION,results:state.records.map(record=>({id:record.id,temperature:record.temperature,timeMin:record.timeMin,lowTemp:record.lowTemp,score:record.score,color:COLORS[record.score].name}))})});
+  register({name:'run_amylase_experiments',description:'Run and record independent experiments at 1–10 integer temperatures from 5 to 80 degrees Celsius. Waits for the visible experiments to finish.',inputSchema:{type:'object',properties:{temperatures:{type:'array',items:{type:'integer',minimum:5,maximum:80},minItems:1,maxItems:10}},required:['temperatures'],additionalProperties:false},annotations:{readOnlyHint:false,untrustedContentHint:false},execute:async input=>{if(!input||typeof input!=='object'||Object.keys(input).some(key=>key!=='temperatures'))throw new TypeError('temperatures만 입력해주세요.');return {results:await runBatch(input.temperatures),model:MODEL_VERSION};}});
+  window.addEventListener('pagehide',()=>lifecycle.abort(),{once:true});
+}
+
+</script>
 </head>
 <body>
   <svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
